@@ -5,6 +5,8 @@ def apply_global_style() -> None:
     st.markdown(
         """
         <style>
+        /* ---------- DESKTOP / DEFAULT ---------- */
+
         .block-container {
             padding-top: 1.2rem;
             padding-bottom: 2rem;
@@ -98,6 +100,99 @@ def apply_global_style() -> None:
         .stButton > button {
             border-radius: 14px;
             font-weight: 600;
+        }
+
+        /* ---------- MOBILE ONLY ---------- */
+        @media (max-width: 768px) {
+
+            .block-container {
+                padding-top: 0.7rem;
+                padding-bottom: 1.2rem;
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+            }
+
+            .app-hero {
+                padding: 1rem;
+                border-radius: 18px;
+                margin-bottom: 0.8rem;
+            }
+
+            .app-hero h1 {
+                font-size: 1.4rem;
+                line-height: 1.2;
+            }
+
+            .app-hero p {
+                font-size: 0.92rem;
+                line-height: 1.45;
+            }
+
+            .app-badge {
+                font-size: 0.75rem;
+                padding: 0.24rem 0.6rem;
+                margin-bottom: 0.55rem;
+            }
+
+            .section-title {
+                font-size: 1.05rem;
+                margin-top: 0.4rem;
+            }
+
+            .section-subtitle {
+                font-size: 0.88rem;
+                line-height: 1.4;
+                margin-bottom: 0.7rem;
+            }
+
+            .soft-card {
+                padding: 0.85rem;
+                border-radius: 16px;
+                margin-bottom: 0.65rem;
+            }
+
+            .soft-card h4 {
+                font-size: 0.95rem;
+            }
+
+            .soft-card p {
+                font-size: 0.88rem;
+                line-height: 1.4;
+            }
+
+            .footer-note {
+                font-size: 0.82rem;
+            }
+
+            /* Главная правка: на мобильном карточки метрик не белые */
+            div[data-testid="stMetric"] {
+                background: rgba(255, 255, 255, 0.06) !important;
+                border: 1px solid rgba(148, 163, 184, 0.18) !important;
+                padding: 0.75rem !important;
+                border-radius: 16px !important;
+                backdrop-filter: blur(6px);
+            }
+
+            /* Чуть компактнее таблицы/графики */
+            div[data-testid="stDataFrame"] {
+                border-radius: 14px;
+            }
+
+            /* Колонки на мобильном не сжимаются в микроплитки */
+            div[data-testid="stHorizontalBlock"] {
+                gap: 0.55rem !important;
+                flex-wrap: wrap !important;
+            }
+
+            div[data-testid="column"] {
+                min-width: 100% !important;
+                flex: 1 1 100% !important;
+            }
+
+            .stButton > button {
+                min-height: 2.8rem;
+                font-size: 0.95rem;
+            }
         }
         </style>
         """,
